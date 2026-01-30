@@ -1,0 +1,12 @@
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\bin\Debug\net10.0\EduManage.Core.deps.json
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\bin\Debug\net10.0\EduManage.Core.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\bin\Debug\net10.0\EduManage.Core.pdb
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.AssemblyInfoInputs.cache
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.AssemblyInfo.cs
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.csproj.CoreCompileInputs.cache
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\refint\EduManage.Core.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.pdb
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\ref\EduManage.Core.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.csproj.AssemblyReference.cache

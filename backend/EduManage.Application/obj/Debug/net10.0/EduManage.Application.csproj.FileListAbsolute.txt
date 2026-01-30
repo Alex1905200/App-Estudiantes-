@@ -1,0 +1,17 @@
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Application.deps.json
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Application.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Application.pdb
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Core.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Core.pdb
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.csproj.AssemblyReference.cache
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.AssemblyInfoInputs.cache
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.AssemblyInfo.cs
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.csproj.CoreCompileInputs.cache
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManag.65C6F1F2.Up2Date
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\refint\EduManage.Application.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.pdb
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\ref\EduManage.Application.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Infrastructure.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Infrastructure.pdb
