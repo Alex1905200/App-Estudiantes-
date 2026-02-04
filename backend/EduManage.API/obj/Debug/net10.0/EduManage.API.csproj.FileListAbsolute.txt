@@ -136,3 +136,4 @@ C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduMana
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.API\obj\Debug\net10.0\EduManage.API.pdb
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.API\obj\Debug\net10.0\EduManage.API.genruntimeconfig.cache
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.API\obj\Debug\net10.0\ref\EduManage.API.dll
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.API\obj\Debug\net10.0\EduManage.API.sourcelink.json

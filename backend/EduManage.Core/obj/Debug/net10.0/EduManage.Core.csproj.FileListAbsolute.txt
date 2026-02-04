@@ -10,3 +10,4 @@ C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduMana
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.pdb
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\ref\EduManage.Core.dll
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.csproj.AssemblyReference.cache
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Core\obj\Debug\net10.0\EduManage.Core.sourcelink.json

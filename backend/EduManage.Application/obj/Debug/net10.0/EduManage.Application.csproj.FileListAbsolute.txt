@@ -15,3 +15,4 @@ C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduMana
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\ref\EduManage.Application.dll
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Infrastructure.dll
 C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\bin\Debug\net10.0\EduManage.Infrastructure.pdb
+C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform\backend\EduManage.Application\obj\Debug\net10.0\EduManage.Application.sourcelink.json

@@ -1,222 +1,126 @@
 -- =====================================================
--- SCRIPT DE CREACIÓN DE BASE DE DATOS POSTGRESQL
--- Sistema: EduManage - Gestión Académica
--- Propósito: Crear tablas para estudiantes y matrículas
--- Autor: [Tu Nombre]
--- Fecha: Enero 2026
+-- SCRIPT DE INICIALIZACION - EDUMANAGE
+-- Base de Datos: PostgreSQL
 -- =====================================================
 
--- =====================================================
--- 1. ELIMINAR TABLAS SI EXISTEN (para desarrollo)
--- =====================================================
+-- Eliminar tablas si existen (para reejecutar el script)
 DROP TABLE IF EXISTS matriculas CASCADE;
 DROP TABLE IF EXISTS estudiantes CASCADE;
 
 -- =====================================================
--- 2. CREAR TABLA: estudiantes
--- Almacena información básica de los estudiantes
+-- TABLA: estudiantes
 -- =====================================================
 CREATE TABLE estudiantes (
-    -- Identificador único del estudiante (clave primaria)
     id SERIAL PRIMARY KEY,
-    
-    -- Nombre completo del estudiante (obligatorio)
     nombre VARCHAR(100) NOT NULL,
-    
-    -- Apellido del estudiante (obligatorio)
     apellido VARCHAR(100) NOT NULL,
-    
-    -- Cédula o documento de identidad (único, obligatorio)
-    cedula VARCHAR(20) NOT NULL UNIQUE,
-    
-    -- Correo electrónico institucional (único, obligatorio)
-    email VARCHAR(150) NOT NULL UNIQUE,
-    
-    -- Carrera en la que está inscrito
-    carrera VARCHAR(100) NOT NULL,
-    
-    -- Semestre actual (1ro, 2do, 3ro, etc.)
+    cedula VARCHAR(20) UNIQUE NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    carrera VARCHAR(200) NOT NULL,
     semestre VARCHAR(10) NOT NULL,
-    
-    -- Fecha de nacimiento
     fecha_nacimiento DATE NOT NULL,
-    
-    -- Fecha de ingreso a la institución
-    fecha_ingreso DATE NOT NULL DEFAULT CURRENT_DATE,
-    
-    -- Estado del estudiante (Activo/Inactivo)
+    fecha_ingreso DATE NOT NULL,
     estado VARCHAR(20) NOT NULL DEFAULT 'Activo',
-    
-    -- Timestamp de creación del registro (automático)
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    
-    -- Timestamp de última actualización (automático)
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    
-    -- Constraint para validar el estado
-    CONSTRAINT chk_estado CHECK (estado IN ('Activo', 'Inactivo'))
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Indices para estudiantes
+CREATE INDEX idx_estudiantes_estado ON estudiantes(estado);
+CREATE INDEX idx_estudiantes_carrera ON estudiantes(carrera);
+CREATE UNIQUE INDEX idx_estudiantes_cedula ON estudiantes(cedula);
+CREATE UNIQUE INDEX idx_estudiantes_email ON estudiantes(email);
+
 -- =====================================================
--- 3. CREAR TABLA: matriculas
--- Almacena las matrículas de estudiantes en cursos
+-- TABLA: matriculas
 -- =====================================================
 CREATE TABLE matriculas (
-    -- Identificador único de la matrícula (clave primaria)
     id SERIAL PRIMARY KEY,
-    
-    -- Referencia al estudiante (clave foránea)
-    -- CASCADE: si se elimina el estudiante, se eliminan sus matrículas
     estudiante_id INTEGER NOT NULL,
-    CONSTRAINT fk_estudiante
-        FOREIGN KEY (estudiante_id)
-        REFERENCES estudiantes(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    
-    -- Nombre del curso
-    curso VARCHAR(100) NOT NULL,
-    
-    -- Código del curso (ej: MAT-101)
+    curso VARCHAR(200) NOT NULL,
     codigo_curso VARCHAR(20) NOT NULL,
-    
-    -- Número de créditos del curso
     creditos INTEGER NOT NULL,
-    
-    -- Fecha de matrícula
-    fecha_matricula DATE NOT NULL DEFAULT CURRENT_DATE,
-    
-    -- Semestre en el que se tomó el curso
+    fecha_matricula DATE NOT NULL,
     periodo_academico VARCHAR(20) NOT NULL,
-    
-    -- Estado de la matrícula
-    estado VARCHAR(20) NOT NULL DEFAULT 'Activa',
-    
-    -- Timestamp de creación del registro
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    
-    -- Timestamp de última actualización
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    
-    -- Constraint para validar créditos positivos
-    CONSTRAINT chk_creditos CHECK (creditos > 0),
-    
-    -- Constraint para validar el estado de matrícula
-    CONSTRAINT chk_estado_matricula CHECK (estado IN ('Activa', 'Completada', 'Cancelada'))
+    estado VARCHAR(20) NOT NULL DEFAULT 'En Curso',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (estudiante_id) REFERENCES estudiantes(id) ON DELETE CASCADE
 );
 
--- =====================================================
--- 4. CREAR ÍNDICES PARA OPTIMIZAR CONSULTAS
--- =====================================================
-
--- Índice para búsquedas por cédula
-CREATE INDEX idx_estudiantes_cedula ON estudiantes(cedula);
-
--- Índice para búsquedas por email
-CREATE INDEX idx_estudiantes_email ON estudiantes(email);
-
--- Índice para búsquedas por estado
-CREATE INDEX idx_estudiantes_estado ON estudiantes(estado);
-
--- Índice para búsquedas por estudiante en matrículas
+-- Indices para matriculas
 CREATE INDEX idx_matriculas_estudiante ON matriculas(estudiante_id);
-
--- Índice para búsquedas por código de curso
-CREATE INDEX idx_matriculas_codigo ON matriculas(codigo_curso);
-
--- Índice para búsquedas por periodo académico
+CREATE INDEX idx_matriculas_curso ON matriculas(codigo_curso);
 CREATE INDEX idx_matriculas_periodo ON matriculas(periodo_academico);
+CREATE INDEX idx_matriculas_estado ON matriculas(estado);
+CREATE UNIQUE INDEX idx_matriculas_unique ON matriculas(estudiante_id, codigo_curso, periodo_academico);
 
 -- =====================================================
--- 5. FUNCIÓN PARA ACTUALIZAR updated_at AUTOMÁTICAMENTE
--- Esta función se ejecuta antes de cada UPDATE
+-- TRIGGER: Actualizar updated_at automaticamente
 -- =====================================================
-CREATE OR REPLACE FUNCTION actualizar_updated_at()
+CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$
 BEGIN
-    -- Establece updated_at con la fecha/hora actual
     NEW.updated_at = CURRENT_TIMESTAMP;
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$ language 'plpgsql';
+
+CREATE TRIGGER update_estudiantes_updated_at BEFORE UPDATE ON estudiantes
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_matriculas_updated_at BEFORE UPDATE ON matriculas
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 -- =====================================================
--- 6. CREAR TRIGGERS PARA updated_at
--- Estos triggers llaman a la función antes de cada UPDATE
+-- DATOS DE PRUEBA
 -- =====================================================
 
--- Trigger para tabla estudiantes
-CREATE TRIGGER trigger_estudiantes_updated_at
-    BEFORE UPDATE ON estudiantes
-    FOR EACH ROW
-    EXECUTE FUNCTION actualizar_updated_at();
+-- Insertar estudiantes
+INSERT INTO estudiantes (nombre, apellido, cedula, email, carrera, semestre, fecha_nacimiento, fecha_ingreso, estado) VALUES
+('Juan', 'Perez', '1234567890', 'juan.perez@universidad.edu', 'Ingenieria en Sistemas', '5to', '2002-03-15', '2020-09-01', 'Activo'),
+('Maria', 'Garcia', '2345678901', 'maria.garcia@universidad.edu', 'Medicina', '3er', '2003-07-22', '2022-09-01', 'Activo'),
+('Carlos', 'Rodriguez', '3456789012', 'carlos.rodriguez@universidad.edu', 'Derecho', '7mo', '2001-11-08', '2019-09-01', 'Activo'),
+('Ana', 'Martinez', '4567890123', 'ana.martinez@universidad.edu', 'Arquitectura', '4to', '2002-05-30', '2021-09-01', 'Activo'),
+('Luis', 'Hernandez', '5678901234', 'luis.hernandez@universidad.edu', 'Ingenieria Civil', '6to', '2001-09-12', '2020-03-01', 'Activo'),
+('Sofia', 'Lopez', '6789012345', 'sofia.lopez@universidad.edu', 'Psicologia', '2do', '2004-01-25', '2023-09-01', 'Activo'),
+('Pedro', 'Sanchez', '7890123456', 'pedro.sanchez@universidad.edu', 'Administracion', '8vo', '2000-12-03', '2018-09-01', 'Inactivo');
 
--- Trigger para tabla matriculas
-CREATE TRIGGER trigger_matriculas_updated_at
-    BEFORE UPDATE ON matriculas
-    FOR EACH ROW
-    EXECUTE FUNCTION actualizar_updated_at();
+-- Insertar matriculas
+INSERT INTO matriculas (estudiante_id, curso, codigo_curso, creditos, fecha_matricula, periodo_academico, estado) VALUES
+-- Estudiante 1 (Juan Perez)
+(1, 'Matematicas Avanzadas', 'MAT-301', 4, '2024-09-01', '2024-2', 'En Curso'),
+(1, 'Bases de Datos', 'SIS-402', 5, '2024-09-01', '2024-2', 'En Curso'),
+(1, 'Ingenieria de Software', 'SIS-403', 4, '2024-09-01', '2024-2', 'En Curso'),
 
--- =====================================================
--- 7. INSERTAR DATOS DE PRUEBA
--- =====================================================
+-- Estudiante 2 (Maria Garcia)
+(2, 'Anatomia Humana', 'MED-201', 6, '2024-09-01', '2024-2', 'En Curso'),
+(2, 'Fisiologia', 'MED-202', 5, '2024-09-01', '2024-2', 'En Curso'),
 
--- Insertar estudiantes de ejemplo
-INSERT INTO estudiantes (nombre, apellido, cedula, email, carrera, semestre, fecha_nacimiento, fecha_ingreso, estado)
-VALUES
-    ('Carlos Eduardo', 'Méndez', '1002345678', 'carlos.mendez@universidad.edu', 'Ingeniería de Sistemas', '7mo', '1998-05-15', '2021-02-10', 'Activo'),
-    ('Ana María', 'Rodríguez', '1005678123', 'ana.rodriguez@universidad.edu', 'Medicina', '4to', '2000-08-22', '2022-09-01', 'Activo'),
-    ('Juan Pablo', 'Duarte', '1009876543', 'juan.duarte@universidad.edu', 'Derecho', '2do', '2002-03-10', '2023-02-15', 'Inactivo'),
-    ('Luisa Fernanda', 'López', '1001239876', 'luisa.lopez@universidad.edu', 'Arquitectura', '9no', '1997-11-30', '2020-08-20', 'Activo'),
-    ('Roberto Carlos', 'Díaz', '1007654321', 'roberto.diaz@universidad.edu', 'Psicología', '5to', '1999-06-18', '2021-09-05', 'Activo'),
-    ('Sofía Isabel', 'Castro', '1004321987', 'sofia.castro@universidad.edu', 'Ingeniería Industrial', '6to', '1998-12-25', '2021-02-10', 'Activo'),
-    ('Miguel Ángel', 'Torres', '1008765432', 'miguel.torres@universidad.edu', 'Economía', '3ro', '2001-04-14', '2023-02-20', 'Inactivo');
+-- Estudiante 3 (Carlos Rodriguez)
+(3, 'Derecho Constitucional', 'DER-501', 4, '2024-09-01', '2024-2', 'Completada'),
+(3, 'Derecho Penal', 'DER-502', 5, '2024-09-01', '2024-2', 'En Curso'),
 
--- Insertar matrículas de ejemplo
-INSERT INTO matriculas (estudiante_id, curso, codigo_curso, creditos, fecha_matricula, periodo_academico, estado)
-VALUES
-    -- Matrículas para Carlos Eduardo Méndez
-    (1, 'Bases de Datos Avanzadas', 'BD-401', 4, '2024-09-01', '2024-2', 'Activa'),
-    (1, 'Ingeniería de Software', 'SW-402', 3, '2024-09-01', '2024-2', 'Activa'),
-    (1, 'Inteligencia Artificial', 'IA-403', 4, '2024-09-01', '2024-2', 'Activa'),
-    
-    -- Matrículas para Ana María Rodríguez
-    (2, 'Anatomía Humana II', 'MED-201', 5, '2024-09-01', '2024-2', 'Activa'),
-    (2, 'Fisiología', 'MED-202', 4, '2024-09-01', '2024-2', 'Activa'),
-    
-    -- Matrículas para Juan Pablo Duarte
-    (3, 'Derecho Civil I', 'DER-101', 3, '2024-02-15', '2024-1', 'Completada'),
-    (3, 'Derecho Constitucional', 'DER-102', 4, '2024-02-15', '2024-1', 'Completada'),
-    
-    -- Matrículas para Luisa Fernanda López
-    (4, 'Diseño Arquitectónico V', 'ARQ-501', 6, '2024-09-01', '2024-2', 'Activa'),
-    (4, 'Urbanismo', 'ARQ-502', 4, '2024-09-01', '2024-2', 'Activa'),
-    
-    -- Matrículas para Roberto Carlos Díaz
-    (5, 'Psicología Clínica', 'PSI-301', 4, '2024-09-01', '2024-2', 'Activa'),
-    (5, 'Neuropsicología', 'PSI-302', 3, '2024-09-01', '2024-2', 'Activa'),
-    
-    -- Matrículas para Sofía Isabel Castro
-    (6, 'Gestión de Producción', 'IND-301', 4, '2024-09-01', '2024-2', 'Activa'),
-    (6, 'Control de Calidad', 'IND-302', 3, '2024-09-01', '2024-2', 'Activa'),
-    
-    -- Matrículas para Miguel Ángel Torres
-    (7, 'Microeconomía', 'ECO-201', 4, '2024-02-20', '2024-1', 'Cancelada'),
-    (7, 'Macroeconomía', 'ECO-202', 4, '2024-02-20', '2024-1', 'Cancelada');
+-- Estudiante 4 (Ana Martinez)
+(4, 'Diseno Arquitectonico', 'ARQ-301', 5, '2024-09-01', '2024-2', 'En Curso'),
+(4, 'Estructuras', 'ARQ-302', 4, '2024-09-01', '2024-2', 'En Curso'),
+
+-- Estudiante 5 (Luis Hernandez)
+(5, 'Mecanica de Suelos', 'CIV-401', 5, '2024-09-01', '2024-2', 'En Curso'),
+(5, 'Hidraulica', 'CIV-402', 4, '2024-09-01', '2024-2', 'En Curso'),
+
+-- Estudiante 6 (Sofia Lopez)
+(6, 'Psicologia General', 'PSI-101', 4, '2024-09-01', '2024-2', 'En Curso'),
+(6, 'Neurociencias', 'PSI-102', 5, '2024-09-01', '2024-2', 'En Curso'),
+
+-- Estudiante 7 (Pedro Sanchez)
+(7, 'Gestion Empresarial', 'ADM-501', 4, '2024-03-01', '2024-1', 'Completada'),
+(7, 'Marketing', 'ADM-502', 3, '2024-03-01', '2024-1', 'Completada');
 
 -- =====================================================
--- 8. COMENTARIOS EN LAS TABLAS (Documentación)
+-- COMENTARIOS FINALES
 -- =====================================================
-COMMENT ON TABLE estudiantes IS 'Tabla que almacena la información de los estudiantes matriculados';
-COMMENT ON TABLE matriculas IS 'Tabla que almacena las matrículas de estudiantes en cursos';
-
-COMMENT ON COLUMN estudiantes.id IS 'Identificador único del estudiante';
-COMMENT ON COLUMN estudiantes.cedula IS 'Documento de identidad único del estudiante';
-COMMENT ON COLUMN estudiantes.updated_at IS 'Fecha y hora de la última actualización (automático)';
-
-COMMENT ON COLUMN matriculas.estudiante_id IS 'Referencia al estudiante matriculado';
-COMMENT ON COLUMN matriculas.creditos IS 'Número de créditos académicos del curso';
-
--- =====================================================
--- FIN DEL SCRIPT
--- =====================================================
+COMMENT ON TABLE estudiantes IS 'Tabla principal de estudiantes';
+COMMENT ON TABLE matriculas IS 'Tabla de matriculas de los estudiantes';
+COMMENT ON COLUMN estudiantes.estado IS 'Estado del estudiante: Activo o Inactivo';
+COMMENT ON COLUMN matriculas.estado IS 'Estado de la matricula: En Curso, Completada, Cancelada';cd C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform
