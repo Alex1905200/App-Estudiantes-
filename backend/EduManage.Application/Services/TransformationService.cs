@@ -170,12 +170,11 @@ namespace EduManage.Application.Services
                 Carrera = estudianteDoc.Carrera,
                 Semestre = estudianteDoc.Semestre,
                 Estado = estudianteDoc.Estado,
-                FechaNacimiento = estudianteDoc.FechaNacimiento,
-                FechaIngreso = estudianteDoc.FechaIngreso,
-                
-                // Timestamps
-                CreatedAt = estudianteDoc.CreatedAt,
-                UpdatedAt = estudianteDoc.UltimaActualizacion
+                // Convertir fechas UTC a Unspecified para PostgreSQL
+                FechaNacimiento = DateTime.SpecifyKind(estudianteDoc.FechaNacimiento, DateTimeKind.Unspecified),
+                FechaIngreso = DateTime.SpecifyKind(estudianteDoc.FechaIngreso, DateTimeKind.Unspecified),
+                CreatedAt = DateTime.SpecifyKind(estudianteDoc.CreatedAt, DateTimeKind.Unspecified),
+                UpdatedAt = DateTime.SpecifyKind(estudianteDoc.UltimaActualizacion, DateTimeKind.Unspecified)
             };
 
             // PASO 4: TRANSFORMAR MATRÍCULAS (ARRAY EMBEBIDO → REGISTROS EN TABLA)
@@ -233,13 +232,14 @@ namespace EduManage.Application.Services
                 Curso = matriculaEmbebida.Curso,
                 CodigoCurso = matriculaEmbebida.CodigoCurso,
                 Creditos = matriculaEmbebida.Creditos,
-                FechaMatricula = matriculaEmbebida.FechaMatricula,
+                // Convertir fecha UTC a Unspecified para PostgreSQL
+                FechaMatricula = DateTime.SpecifyKind(matriculaEmbebida.FechaMatricula, DateTimeKind.Unspecified),
                 PeriodoAcademico = matriculaEmbebida.PeriodoAcademico,
                 Estado = matriculaEmbebida.Estado,
                 
                 // Timestamps
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Unspecified),
+                UpdatedAt = DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Unspecified)
             };
         }
 

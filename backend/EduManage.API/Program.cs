@@ -5,6 +5,12 @@ using EduManage.Core.Interfaces;
 using EduManage.Application.Services;
 
 // =====================================================
+// CONFIGURACIÓN DE NPGSQL PARA TIMESTAMPS
+// =====================================================
+// Habilitar comportamiento legacy para permitir DateTime UTC con timestamp without time zone
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
+// =====================================================
 // CREAR EL BUILDER DE LA APLICACIÓN
 // =====================================================
 var builder = WebApplication.CreateBuilder(args);

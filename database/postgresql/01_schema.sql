@@ -123,4 +123,4 @@ INSERT INTO matriculas (estudiante_id, curso, codigo_curso, creditos, fecha_matr
 COMMENT ON TABLE estudiantes IS 'Tabla principal de estudiantes';
 COMMENT ON TABLE matriculas IS 'Tabla de matriculas de los estudiantes';
 COMMENT ON COLUMN estudiantes.estado IS 'Estado del estudiante: Activo o Inactivo';
-COMMENT ON COLUMN matriculas.estado IS 'Estado de la matricula: En Curso, Completada, Cancelada';cd C:\Users\alexa\Documents\Proyectos\Web-Simple\edumanage-platform
+COMMENT ON COLUMN matriculas.estado IS 'Estado de la matricula: En Curso, Completada, Cancelada';

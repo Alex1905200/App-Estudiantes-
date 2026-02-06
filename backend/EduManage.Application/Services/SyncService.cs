@@ -105,9 +105,9 @@ namespace EduManage.Application.Services
                     // YA EXISTE EN MONGODB - Verificar conflictos
                     
                     // REGLA DE CONFLICTO: Comparar timestamps
-                    if (estudiante.UpdatedAt > existenteEnMongo.UltimaActualizacion)
+                    if (estudiante.UpdatedAt >= existenteEnMongo.UltimaActualizacion)
                     {
-                        // PostgreSQL es más reciente → Actualizar MongoDB
+                        // PostgreSQL es más reciente O IGUAL → Actualizar MongoDB
                         var estudianteActualizado = _transformationService
                             .TransformPostgresToMongo(estudiante);
                         
@@ -137,7 +137,7 @@ namespace EduManage.Application.Services
                         return new SyncResult
                         {
                             Success = true,
-                            Message = $"Estudiante actualizado en MongoDB (PostgreSQL más reciente)",
+                            Message = $"Estudiante actualizado en MongoDB",
                             ProcessedCount = 1,
                             Direction = "PostgreSQL→MongoDB",
                             DurationMs = stopwatch.ElapsedMilliseconds
@@ -145,13 +145,15 @@ namespace EduManage.Application.Services
                     }
                     else
                     {
-                        // MongoDB es más reciente o igual → No sincronizar (CONFLICTO)
+                        // MongoDB es más reciente → No sincronizar (CONFLICTO)
+                        // Esto ahora cuenta como "exitoso" pero sin cambios
                         stopwatch.Stop();
 
                         return new SyncResult
                         {
-                            Success = false,
-                            Message = "MongoDB tiene datos más recientes. No se sincronizó.",
+                            Success = true,  // Cambiado a true - no es un error, solo no hay cambios
+                            Message = "Sin cambios: MongoDB tiene datos más recientes",
+                            ProcessedCount = 0,
                             Direction = "PostgreSQL→MongoDB",
                             DurationMs = stopwatch.ElapsedMilliseconds
                         };
@@ -315,9 +317,9 @@ namespace EduManage.Application.Services
                 if (existenteEnPostgres != null)
                 {
                     // YA EXISTE - Verificar conflictos
-                    if (estudianteDoc.UltimaActualizacion > existenteEnPostgres.UpdatedAt)
+                    if (estudianteDoc.UltimaActualizacion >= existenteEnPostgres.UpdatedAt)
                     {
-                        // MongoDB es más reciente → Actualizar PostgreSQL
+                        // MongoDB es más reciente O IGUAL → Actualizar PostgreSQL
                         
                         // Actualizar datos del estudiante
                         existenteEnPostgres.Nombre = estudiante.Nombre;
@@ -364,8 +366,9 @@ namespace EduManage.Application.Services
 
                         return new SyncResult
                         {
-                            Success = false,
-                            Message = "PostgreSQL tiene datos más recientes. No se sincronizó.",
+                            Success = true,  // Cambiado a true
+                            Message = "Sin cambios: PostgreSQL tiene datos más recientes",
+                            ProcessedCount = 0,
                             Direction = "MongoDB→PostgreSQL",
                             DurationMs = stopwatch.ElapsedMilliseconds
                         };
